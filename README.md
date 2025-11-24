@@ -4,11 +4,26 @@ This repository contains all publicly known hints for GSMG.IO 5 BTC puzzle chall
 
 If you find this useful, please donate BTC at [1JK27jtvE1wS4VG9k7Zpo8wBufMbYwy3r8](https://www.blockchain.com/btc/address/1JK27jtvE1wS4VG9k7Zpo8wBufMbYwy3r8)
 
+## 🆕 Automated Solvers Available!
+
+This repository now includes Python scripts to automatically solve the puzzle phases:
+- `gsmg_puzzle_solver.py` - Main solver for phases 1-3
+- `advanced_decoder.py` - Advanced decoding with corrected ABBA segments
+- `final_solver.py` - Final attempt at cracking the SalPhaseion AES blob
+- `SOLUTION_DOCUMENTATION.md` - Complete analysis and documentation
+
+Run the solvers:
+```bash
+python3 gsmg_puzzle_solver.py
+python3 advanced_decoder.py
+python3 final_solver.py
+```
 
 - [Summary](#summary)
 - [Tools](#tools)
 - [Hints](#hints)
 - [Additional hints](#additional-hints)
+- [Automated Solutions](#automated-solutions)
 
 ![puzzle image](./puzzle.png)
 
@@ -154,6 +169,8 @@ Is a reference to the genesis block, and the [source code to bitcoin itself](htt
 // line 1616 of main.cpp
 // txNew.vin[0].scriptSig     = 486604799 4 0x736B6E616220726F662074756F6C69616220646E6F63657320666F206B6E697262206E6F20726F6C6C65636E61684320393030322F6E614A2F33302073656D695420656854
 ```
+
+When decoded from hex, this reads: "The Times 03/Jan/2009 Chancellor on brink of second bailout for banks" (reversed)
 
 At this point you see "/(aBa, connected enf)" which is the puzzle's way of saying: don't change the casing of the input (aBa) and remove whitespace (connected enf)
 
@@ -394,3 +411,59 @@ Through some trial and error, we find that these need to be shifted to base 16, 
 The following follows the same formatting as previous openssl base64-encoded AES blobs that we encounted in previous stages
 > U 2 F s d G V k X 1 8 6 t Y U 0 h V J B X X U n B U O 7 C 0 + X 4 K U W n W k C v o Z S x b R D 3 w N s G W V H e f v d r d 9 z
 > Q v X 0 t 8 v 3 j P B 4 o k p s p x e b R i 6 s E 1 B M l 5 H I 8 R k u + K e j U q T v d W O X 6 n Q j S p e p X w G u N / j J
+
+**Note**: This AES blob remains unsolved. The correct password has not been found yet.
+
+# Automated Solutions
+
+## Python Scripts Available
+
+This repository now includes several Python scripts to help solve the puzzle:
+
+### 1. Main Puzzle Solver (`gsmg_puzzle_solver.py`)
+- Automatically solves phases 1-3
+- Decodes the binary matrix spiral
+- Calculates SHA256 passwords
+- Attempts to decrypt AES blobs
+
+### 2. Advanced Decoder (`advanced_decoder.py`)
+- Correctly decodes ABBA segments: `matrixsumlist` and `enter`
+- Analyzes Cosmic Duality cipher structure
+- Generates password combinations
+- Performs basic steganography analysis
+
+### 3. Final Solver (`final_solver.py`)
+- Tests 25+ password combinations for the final AES blob
+- Documents all discoveries
+- Provides comprehensive analysis
+
+## Key Discoveries
+
+| Element | Discovery |
+|---------|-----------|
+| ABBA Segment 1 | `matrixsumlist` |
+| ABBA Segment 2 | `enter` |
+| Numeric Segment 1 | `lastwordsbeforearchichoice` |
+| Numeric Segment 2 | `thispassword` |
+| VIC Cipher | "Private keys belong to half and better half" |
+| Genesis Block | "The Times 03/Jan/2009 Chancellor..." |
+
+## Current Status
+
+✅ **Solved**: Phases 1, 2, 3, and 3.2
+⚠️ **Partially Solved**: SalPhaseion/Cosmic Duality (segments decoded but final AES not cracked)
+❌ **Unsolved**: Final AES blob password and private key
+
+## How to Run
+
+```bash
+# Install dependencies
+pip install pillow numpy
+
+# Run the solvers
+python3 gsmg_puzzle_solver.py
+python3 advanced_decoder.py
+python3 final_solver.py
+```
+
+For complete documentation, see `SOLUTION_DOCUMENTATION.md`
